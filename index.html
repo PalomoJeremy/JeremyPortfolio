@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- ========== META ========== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17171c" />
+  <meta name="description" content="Jeremy Palomo's Computer Science portfolio." />
+  <title>Jeremy Palomo | Portfolio</title>
+
+  <!-- ========== ICON, FONTS & STYLES ========== -->
+  <link rel="icon" type="image/png" href="image/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ========== SCRIPT ========== -->
+  <script src="script.js" defer></script>
+</head>
+
+<!-- ========== CHATBOT ========== -->
+<link rel="stylesheet" href="chatbot.css">
+
+<!-- Floating Chatbot Launcher -->
+<button id="links-launcher" aria-label="Toggle chat">
+
+  <!-- Chat Bubble Icon -->
+  <svg class="ic-chat" viewBox="0 0 24 24" width="28" height="28"
+       fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-5.2a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.4-8.5h.5a8.5 8.5 0 0 1 8 8Z"/>
+  </svg>
+
+  <!-- Close Icon -->
+  <svg class="ic-x" viewBox="0 0 24 24" width="28" height="28"
+       fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6 6 18"/>
+    <path d="m6 6 12 12"/>
+  </svg>
+
+</button>
+
+
+<!-- Chatbot Window -->
+<div id="links-chat" class="hidden" role="dialog" aria-label="LINKS chat">
+
+  <!-- Header -->
+  <div class="lc-header">
+
+    <div class="lc-title">
+
+      <!-- Robot Icon (kept on the profile) -->
+      <span class="lc-boticon">
+        <svg viewBox="0 0 24 24" width="22" height="22"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2V5"/>
+          <rect x="3" y="6" width="18" height="15" rx="5"/>
+          <circle cx="9" cy="12" r="1" fill="currentColor"/>
+          <circle cx="15" cy="12" r="1" fill="currentColor"/>
+          <path d="M9 17h6"/>
+          <path d="M1.5 11v5M22.5 11v5"/>
+        </svg>
+      </span>
+
+      <div>
+        <b>LINKS</b>
+        <small>Jeremy's AI Portfolio Assistant</small>
+      </div>
+
+    </div>
+
+    <!-- Header Actions -->
+    <div class="lc-actions">
+      <button id="lc-reset" title="Restart chat">&#8635;</button>
+      <button id="lc-close" title="Close">&#10005;</button>
+    </div>
+
+  </div>
+
+
+  <!-- Chat Messages -->
+  <div id="lc-messages" class="lc-messages"></div>
+
+
+  <!-- Suggested Questions -->
+  <div id="lc-chips" class="lc-chips"></div>
+
+
+  <!-- Input Area -->
+  <div class="lc-input">
+
+    <input
+      id="lc-text"
+      type="text"
+      placeholder="Want to know Something? Ask LINKS!"
+      autocomplete="off"
+      maxlength="300"
+    >
+
+    <button id="lc-send" aria-label="Send">
+      <svg viewBox="0 0 24 24" width="22" height="22"
+           fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="m22 2-7 20-4-9-9-4Z"/>
+        <path d="M22 2 11 13"/>
+      </svg>
+    </button>
+
+  </div>
+
+</div>
+
+<script src="chatbot.js"></script>
+
+<body>
+  <!-- ========== INTRO SCREEN ========== -->
+  <div class="intro-screen" id="intro-screen">
+    <div class="intro-left">
+      <img src="image/logo.png" alt="Jeremy Palomo Logo" class="intro-logo" />
+      <span class="intro-greeting">Hello World!</span>
+    </div>
+
+    <div class="intro-right">
+      <img src="image/backgroundphoto.jpg" alt="Jeremy Palomo" class="intro-photo" />
+    </div>
+
+    <div class="intro-title">
+      <h1>JEREMY<br />PALOMO<br />PORTFOLIO</h1>
+    </div>
+
+    <div class="intro-course">Computer<br />Science</div>
+    <div class="intro-year">EST. 2026</div>
+  </div>
+
+  <!-- ========== MOUSE CURSOR EFFECT ========== -->
+  <div class="cursor-spotlight" id="cursorSpotlight"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Home">
+      <img src="image/logo.png" alt="Logo" class="logo" />
+    </a>
+
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#hobbies">Hobbies</a>
+    </nav>
+
+    <div class="header-tools">
+
+      <!-- ========== Clock ========== -->
+      <div class="clock">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="clock-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color: var(--blue)" />
+              <stop offset="1" style="stop-color: var(--green)" />
+            </linearGradient>
+          </defs>
+          <circle class="clock-face" cx="50" cy="50" r="44" stroke="url(#clock-gradient)" />
+          <circle class="clock-ticks" cx="50" cy="50" r="38" transform="rotate(-90 50 50)" />
+          <line id="hour-hand" class="hand hour" x1="50" y1="50" x2="50" y2="33" />
+          <line id="minute-hand" class="hand" x1="50" y1="50" x2="50" y2="20" />
+          <line id="second-hand" class="second-hand" x1="50" y1="58" x2="50" y2="16" />
+          <circle class="clock-cap" cx="50" cy="50" r="4" />
+        </svg>
+
+        <div>
+          <span class="digital" id="digital-clock">--:--:--</span>
+          <span class="clock-date"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span
+              id="current-date">--</span></span>
+          <b id="uptime" hidden></b> <!-- safety net: old script.js still writes the session timer here -->
+        </div>
+      </div>
+
+        <!-- ========== PRESENT DATE (shown under the clock) ========== -->
+      <script>
+        (function () {
+          const el = document.getElementById("current-date");
+          if (!el) return;
+          const show = () => {
+            el.textContent = new Date().toLocaleDateString("en-US", {
+              weekday: "short", month: "short", day: "numeric", year: "numeric"
+            });
+          };
+          show();
+          setInterval(show, 60000); // updates itself at midnight
+        })();
+      </script>
+
+
+      <!-- Dark / light mode toggle -->
+      <button id="theme" class="icon-button" type="button" aria-label="Switch to light mode" title="Toggle theme">
+        <i class="fa-regular fa-sun sun-icon" aria-hidden="true"></i>
+        <i class="fa-regular fa-moon moon-icon" aria-hidden="true"></i>
+      </button>
+
+      <!-- Personal vault button -->
+      <button id="vault-trigger" class="icon-button vault-trigger" type="button" aria-label="Open Personal Vault"
+        title="Personal Vault">
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+      </button>
+
+      <!-- Mobile menu button -->
+      <button id="burger" class="icon-button burger" type="button" aria-label="Open navigation menu"
+        aria-expanded="false" aria-controls="nav">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== PERSONAL VAULT POPUP ========== -->
+  <div class="vault-overlay" id="vault-overlay" aria-hidden="true">
+    <div class="vault-modal" role="dialog" aria-modal="true" aria-labelledby="vault-title">
+      <button class="vault-close" id="vault-close" type="button" aria-label="Close Personal Vault">&times;</button>
+
+      <!-- Vault: password screen -->
+      <div class="vault-login" id="vault-login">
+        <div class="vault-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+
+        <h2 id="vault-title">Personal Information Area</Area></h2>
+        <p class="vault-description">This area contains personal information. Please enter the password to continue.</p>
+
+        <form id="vault-form">
+          <label for="vault-password">PASSWORD</label>
+
+          <div class="vault-input-wrapper">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <input type="password" id="vault-password" placeholder="Enter password" autocomplete="off" required />
+            <button type="button" id="vault-toggle-password" aria-label="Show password">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <p class="vault-error" id="vault-error" role="alert"></p>
+
+          <button class="vault-submit" type="submit">
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Unlock Vault
+          </button>
+        </form>
+
+        <div class="vault-footer">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PRIVATE ACCESS
+        </div>
+      </div>
+
+      <!-- Vault: unlocked content -->
+      <div class="vault-content" id="vault-content" hidden>
+        <div class="vault-heading">
+          <div class="vault-icon small"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+
+          <div>
+            <span class="vault-eyebrow">ACCESS GRANTED</span>
+            <h2>Welcome to My Vault</h2>
+            <p>Jeremy's personal information collection.</p>
+          </div>
+        </div>
+
+        <!-- Personal information -->
+        <section class="vault-section">
+          <h3><i class="fa-regular fa-user" aria-hidden="true"></i> Personal Information</h3>
+
+          <div class="vault-info-grid">
+            <div class="vault-info-item"><small>FULL NAME</small><strong>Jeremy Lolinco Palomo</strong></div>
+            <div class="vault-info-item"><small>BIRTHDAY</small><strong>May 28, 2006</strong></div>
+            <div class="vault-info-item"><small>NATIONALITY</small><strong>Filipino</strong></div>
+            <div class="vault-info-item"><small>PLACE OF BIRTH</small><strong>Metro Manila</strong></div>
+            <div class="vault-info-item"><small>HEIGHT</small><strong>5' ft</strong></div>
+            <div class="vault-info-item"><small>WEIGHT</small><strong>81 kg</strong></div>
+            <div class="vault-info-item"><small>BLOOD TYPE</small><strong>B</strong></div>
+            <div class="vault-info-item"><small>GENDER</small><strong>Male</strong></div>
+          </div>
+        </section>
+
+        <!-- Educational records -->
+        <section class="vault-section">
+          <h3><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Educational Records</h3>
+
+          <div class="vault-document-list">
+            <a class="vault-document vault-download" href="documents/school-records.pdf" download>
+              <div class="vault-document-icon"><i class="fa-regular fa-file-lines" aria-hidden="true"></i></div>
+              <div>
+                <strong>School Records</strong>
+                <small>Educational documents · PDF</small>
+              </div>
+              <span class="vault-file-status">DOWNLOAD</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Personal documents -->
+        <section class="vault-section">
+          <h3><i class="fa-regular fa-file" aria-hidden="true"></i> Personal Documents</h3>
+
+          <div class="vault-document-list">
+            <a class="vault-document vault-download" href="documents/birth-certificate.pdf" download>
+              <div class="vault-document-icon"><i class="fa-regular fa-id-card" aria-hidden="true"></i></div>
+              <div>
+                <strong>Birth Certificate</strong>
+                <small>Personal document record · PDF</small>
+              </div>
+              <span class="vault-file-status">DOWNLOAD</span>
+            </a>
+
+            <a class="vault-document vault-download" href="documents/identification-records.pdf" download>
+              <div class="vault-document-icon"><i class="fa-regular fa-id-card" aria-hidden="true"></i></div>
+              <div>
+                <strong>Identification Records</strong>
+                <small>Personal identification records · PDF</small>
+              </div>
+              <span class="vault-file-status">DOWNLOAD</span>
+            </a>
+
+            <a class="vault-document vault-download" href="documents/digital-signature.pdf" download>
+              <div class="vault-document-icon"><i class="fa-solid fa-signature" aria-hidden="true"></i></div>
+              <div>
+                <strong>Digital Signature</strong>
+                <small>Signature record · PDF</small>
+              </div>
+              <span class="vault-file-status">DOWNLOAD</span>
+            </a>
+          </div>
+        </section>
+
+        <div class="vault-bottom">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PERSONAL VAULT · END OF RECORDS
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+    <!-- ===== HERO / HOME ===== -->
+    <section class="hero" id="home">
+      
+      <div class="hero-content">
+        <span class="eyebrow">COMPUTER SCIENCE STUDENT</span>
+
+        <h1>Hello, I'm<br /><span>Jeremy Palomo.</span></h1>
+
+        <p class="lead">
+          A Computer Science student at Philippine Christian University interested in Java programming, web
+          development, databases, and computer networking. I enjoy building academic projects and creating clear
+          technical documentation.
+        </p>
+
+        <div class="buttons">
+          <a class="btn primary" href="#education">Explore More <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="Jeremy-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+        </div>
+
+
+      <!-- Contact list -->
+      <div class="contact-list">
+
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot contact-icon"></i>
+          <button class="contact-text address-trigger" id="address-trigger" type="button"
+            aria-haspopup="dialog" aria-controls="map-popup">
+            <small>LOCATION</small>
+            <b>Tondo I, Manila, Philippines</b>
+          </button>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-regular fa-envelope contact-icon"></i>
+          <a class="contact-text" href="mailto:palomojeremy0528@email.com">
+            <small>EMAIL</small>
+            <b>palomojeremy0528@email.com</b>
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-brands fa-github contact-icon"></i>
+          <a class="contact-text" href="https://github.com/PalomoJeremy"
+            target="_blank" rel="noopener noreferrer">
+            <small>GITHUB</small>
+            <b>github.com/PalomoJeremy</b>
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-solid fa-phone contact-icon"></i>
+          <a class="contact-text" href="tel:+639202916056">
+            <small>PHONE</small>
+            <b>+63 920 2916 056</b>
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-brands fa-linkedin contact-icon"></i>
+          <a class="contact-text"
+            href="https://www.linkedin.com/in/jeremy-palomo-825721442/"
+            target="_blank" rel="noopener noreferrer">
+            <small>LINKEDIN</small>
+            <b>Jeremy Palomo / LinkedIn</b>
+          </a>
+        </div>
+
+      </div>
+      </div>
+
+      <!-- Profile photo gallery -->
+      <div class="hero-visual">
+        <div class="photo-frame" aria-label="Profile photo gallery">
+          <img src="image/pfp1.jpg" alt="Jeremy Palomo - Photo 1" class="profile-photo active" fetchpriority="high" />
+          <img src="image/pfp2.jpg" alt="Jeremy Palomo - Photo 2" class="profile-photo" loading="lazy" />
+          <img src="image/pfp3.avif" alt="Jeremy Palomo - Photo 3" class="profile-photo" loading="lazy" />
+          <img src="image/pfp4.jpg" alt="Jeremy Palomo - Photo 4" class="profile-photo" loading="lazy" />
+        </div>
+
+        <div class="photo-selector" aria-label="Choose profile photo">
+          <button class="photo-option active" type="button" data-photo="0" aria-label="Show photo 1"
+            aria-pressed="true"><img src="image/pfp1.jpg" alt="" /></button>
+          <button class="photo-option" type="button" data-photo="1" aria-label="Show photo 2"
+            aria-pressed="false"><img src="image/pfp2.jpg" alt="" /></button>
+          <button class="photo-option" type="button" data-photo="2" aria-label="Show photo 3"
+            aria-pressed="false"><img src="image/pfp3.avif" alt="" /></button>
+          <button class="photo-option" type="button" data-photo="3" aria-label="Show photo 4"
+            aria-pressed="false"><img src="image/pfp4.jpg" alt="" /></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section class="section" id="education">
+      <div class="section-heading">
+        <span class="eyebrow">MY BACKGROUND</span>
+        <h2>Education</h2>
+      </div>
+
+      <div class="education-timeline">
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <h3>Philippine Christian University</h3>
+            <p>Bachelor of Science in Computer Science</p>
+            <span class="timeline-date">2024 – Present</span>
+            <span class="honors-badge"># Third Year</span>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <h3>Philippine Christian University</h3>
+            <p>Senior High School · STEM Strand</p>
+            <span class="timeline-date">2022 – 2024</span>
+            <span class="honors-badge">★ With Honors</span>
+            <i class="fa-solid fa-graduation-cap education-icon shs-icon" aria-hidden="true"></i>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <h3>Cayetano Arellano High School</h3>
+            <p>Junior High School</p>
+            <span class="timeline-date">2018 – 2022</span>
+            <span class="honors-badge">★ With Honors</span>
+            <i class="fa-solid fa-graduation-cap education-icon jhs-icon" aria-hidden="true"></i>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="section" id="skills">
+      <div class="section-heading">
+        <span class="eyebrow">WHAT I WORK WITH</span>
+        <h2>Skills & Technologies</h2>
+      </div>
+
+      <div class="skill-filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="programming">Programming</button>
+        <button type="button" class="filter-btn" data-filter="web">Web</button>
+        <button type="button" class="filter-btn" data-filter="mobile">Mobile</button>
+        <button type="button" class="filter-btn" data-filter="database">Database</button>
+        <button type="button" class="filter-btn" data-filter="networking">Networking</button>
+        <button type="button" class="filter-btn" data-filter="tools">Frameworks & Tools</button>
+      </div>
+
+      <div class="skills-list">
+        <div class="skill-item" data-category="programming">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" />
+          <span>Java</span>
+        </div>
+        <div class="skill-item" data-category="web">
+          <img src="https://cdn.simpleicons.org/html5" alt="HTML" />
+          <span>HTML</span>
+        </div>
+        <div class="skill-item" data-category="web">
+          <img src="https://cdn.simpleicons.org/css" alt="CSS" />
+          <span>CSS</span>
+        </div>
+        <div class="skill-item" data-category="web">
+          <img src="https://cdn.simpleicons.org/javascript" alt="JavaScript" />
+          <span>JavaScript</span>
+        </div>
+        <div class="skill-item" data-category="mobile">
+          <img src="https://cdn.simpleicons.org/androidstudio" alt="Android Studio" />
+          <span>Android Studio</span>
+        </div>
+        <div class="skill-item" data-category="database">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" />
+          <span>MySQL</span>
+        </div>
+        <div class="skill-item" data-category="networking">
+          <img src="https://cdn.simpleicons.org/cisco/049FD9" alt="Cisco" />
+          <span>Cisco Packet Tracer</span>
+        </div>
+        <div class="skill-item" data-category="database">
+          <img src="https://cdn.simpleicons.org/firebase" alt="Firebase" />
+          <span>Firebase</span>
+        </div>
+        <div class="skill-item" data-category="tools">
+          <img src="https://cdn.simpleicons.org/github/ffffff" alt="GitHub" />
+          <span>GitHub</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOBBIES ===== -->
+    <section class="section" id="hobbies">
+      <div class="section-heading">
+        <span class="eyebrow">MY COLLECTIONS</span>
+        <h2>Hobbies Library</h2>
+      </div>
+
+      <!-- Hobby category cards -->
+      <div class="hobby-home" id="hobby-home">
+        <button class="hobby-card games-card" type="button" onclick="openLibrary('games')">
+          <div class="hobby-card-content">
+            <div class="hobby-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></div>
+            <h3>Games</h3>
+            <p>Games I enjoy playing.</p>
+            <span class="hobby-open">Open <span>→</span></span>
+          </div>
+        </button>
+
+        <button class="hobby-card music-card" type="button" onclick="openLibrary('music')">
+          <div class="hobby-card-content">
+            <div class="hobby-icon"><i class="fa-solid fa-music" aria-hidden="true"></i></div>
+            <h3>Music</h3>
+            <p>Classical compositions I enjoy.</p>
+            <span class="hobby-open">Open <span>→</span></span>
+          </div>
+        </button>
+
+        <button class="hobby-card anime-card" type="button" onclick="openLibrary('anime')">
+          <div class="hobby-card-content">
+            <div class="hobby-icon"><i class="fa-regular fa-star" aria-hidden="true"></i></div>
+            <h3>Anime</h3>
+            <p>My favorite anime series.</p>
+            <span class="hobby-open">Open <span>→</span></span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Hobbies collection popup (filled by script.js) -->
+      <div id="library-content" class="library-overlay" hidden aria-hidden="true">
+        <div class="library-popup" role="dialog" aria-modal="true" aria-labelledby="library-heading">
+          <button id="close-library" class="library-close" type="button" aria-label="Close collection">&times;</button>
+
+          <div class="library-header">
+            <div class="library-icon" id="library-icon"></div>
+            <h2 id="library-heading">Games</h2>
+            <p id="library-description"></p>
+          </div>
+
+          <div id="library-grid" class="library-grid"></div>
+        </div>
+      </div>
+
+      <!-- Hobby collection data: Games -->
+      <template id="hobby-games" data-title="Games" data-description="A collection of games I enjoy playing.">
+        <article class="library-item">
+          <img src="https://static.bittime.com/cms-static/upload/Mobile_Legends_Bang_Bang_Redeem_Codes_fcb7a9be3c.jpg"
+            alt="Mobile Legends cover" loading="lazy" />
+          <h3>Mobile Legends</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://cdn.mos.cms.futurecdn.net/RhxYP5VZuYbpXFdKJSj3Sn-2048-80.jpg" alt="Minecraft cover"
+            loading="lazy" />
+          <h3>Minecraft</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://prod.assets.earlygamecdn.com/images/valorant-key-art.jpg?transform=Article+Webp"
+            alt="Valorant cover" loading="lazy" />
+          <h3>Valorant</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://cdn.mos.cms.futurecdn.net/KXrtjQ42ajPxyVbgQH5mja.jpg" alt="Call of Duty Mobile cover"
+            loading="lazy" />
+          <h3>Call of Duty Mobile</h3>
+        </article>
+        <article class="library-item">
+          <img
+            src="https://www.androidcentral.com/sites/androidcentral.com/files/styles/medium/public/article_images/2021/03/terraria-box-art-image.jpg"
+            alt="Terraria cover" loading="lazy" />
+          <h3>Terraria</h3>
+        </article>
+        <article class="library-item">
+          <img
+            src="https://pantau.sgp1.cdn.digitaloceanspaces.com/images/201216032642-warner-bros-kembali-tunda-penayangan-sederet-film-paling-ditunggu.jpg"
+            alt="Mortal Kombat cover" loading="lazy" />
+          <h3>Mortal Kombat</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://image.api.playstation.com/vulcan/ap/rnd/202212/2101/CxnQHVI3gzboBTHqEEQVWZJ6.png"
+            alt="Tekken cover" loading="lazy" />
+          <h3>Tekken</h3>
+        </article>
+        <article class="library-item">
+          <img
+            src="https://playtracker.net/cdn-cgi/image/format%3Dauto/https%3A/playtracker-apollo.fra1.cdn.digitaloceanspaces.com/thumbnails/game_thumb_78973.jpg"
+            alt="NBA cover" loading="lazy" />
+          <h3>NBA</h3>
+        </article>
+      </template>
+
+      <!-- Hobby collection data: Music -->
+      <template id="hobby-music" data-title="Music"
+        data-description="Classical compositions and musical pieces I enjoy.">
+        <article class="library-item">
+          <img src="image/bee.jpg" alt="Flight of the Bumblebee cover" loading="lazy" />
+          <h3>Flight of the Bumblebee</h3>
+        </article>
+        <article class="library-item">
+          <img src="image/czardas.jpg" alt="Csárdás cover" loading="lazy" />
+          <h3>Csárdás</h3>
+        </article>
+        <article class="library-item">
+          <img src="image/moonlight sonata.jpg" alt="Moonlight Sonata cover" loading="lazy" />
+          <h3>Moonlight Sonata</h3>
+        </article>
+        <article class="library-item">
+          <img src="image/fur elise.jpg" alt="Für Elise cover" loading="lazy" />
+          <h3>Für Elise</h3>
+        </article>
+        <article class="library-item">
+          <img src="image/william tell overture.jpg" alt="William Tell Overture cover" loading="lazy" />
+          <h3>William Tell Overture</h3>
+        </article>
+        <article class="library-item">
+          <img src="image/nocturne.jpg" alt="Nocturne in C-Sharp Minor cover" loading="lazy" />
+          <h3>Nocturne in C-Sharp Minor</h3>
+        </article>
+      </template>
+
+      <!-- Hobby collection data: Anime -->
+      <template id="hobby-anime" data-title="Anime" data-description="Anime series I love watching.">
+        <article class="library-item">
+          <img src="https://image.tmdb.org/t/p/original/92sMvJ9DmQfpNz3cJlRxp0NVKLD.jpg" alt="Naruto cover"
+            loading="lazy" />
+          <h3>Naruto</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://cdn.myanimelist.net/images/anime/6/73245l.jpg" alt="One Piece cover" loading="lazy" />
+          <h3>One Piece</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg" alt="Attack on Titan cover"
+            loading="lazy" />
+          <h3>Attack on Titan</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6tjBuYj.jpg" alt="Demon Slayer cover"
+            loading="lazy" />
+          <h3>Demon Slayer</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://image.tmdb.org/t/p/w500/tCZFfYTIwrR7n94J6G14Y4hAFU6.jpg" alt="Death Note cover"
+            loading="lazy" />
+          <h3>Death Note</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://image.tmdb.org/t/p/w500/tuFaWiqX0TXoWu7DGNcmX3UW7sT.jpg" alt="A Silent Voice cover"
+            loading="lazy" />
+          <h3>A Silent Voice</h3>
+        </article>
+        <article class="library-item">
+          <img src="image/erased.jpg" alt="Erased cover" loading="lazy" />
+          <h3>Erased</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://cdn.myanimelist.net/images/anime/7/76014l.jpg" alt="Haikyuu cover" loading="lazy" />
+          <h3>Haikyuu!!</h3>
+        </article>
+        <article class="library-item">
+          <img src="https://cdn.myanimelist.net/images/anime/5/18179l.jpg" alt="Fairy Tail cover" loading="lazy" />
+          <h3>Fairy Tail</h3>
+        </article>
+      </template>
+    </section>
+  </main>
+
+  <!-- ========== GOOGLE MAPS POPUP ========== -->
+  <div class="map-overlay" id="map-popup" aria-hidden="true">
+    <div class="map-popup" role="dialog" aria-modal="true" aria-labelledby="map-title">
+      <div class="map-header">
+        <div>
+          <small>MY LOCATION</small>
+          <h3 id="map-title">Tondo I, Manila</h3>
+        </div>
+        <button class="map-close" id="map-close" type="button" aria-label="Close map">×</button>
+      </div>
+
+      <iframe src="https://maps.google.com/maps?q=Tondo%20I%2C%20Manila%2C%20Philippines&output=embed" loading="lazy"
+        allowfullscreen title="Map of Tondo I, Manila"></iframe>
+
+      <a class="map-directions"
+        href="https://www.google.com/maps/search/?api=1&query=Tondo%20I%2C%20Manila%2C%20Philippines" target="_blank"
+        rel="noopener noreferrer">Open in Google Maps ↗</a>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-copyright"><span>© 2026</span> Jeremy Palomo. All Rights Reserved.</p>
+
+      <div class="footer-contacts">
+        <a href="mailto:palomojeremy0528@gmail.com" aria-label="Email" title="Email">
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        </a>
+        <a href="https://github.com/PalomoJeremy" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          title="GitHub">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/jeremy-palomo-825721442/" target="_blank" rel="noopener noreferrer"
+          aria-label="LinkedIn" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
